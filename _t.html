@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app"><div class="felt">
+  <div class="myarea"><div class="hand" id="h"></div></div>
+</div></div>
+<script src="rules.js"></script>
+<script>
+var NUM=['一','二','三','四','五','六','七','八','九'];
+document.getElementById('h').innerHTML =
+  '<div class="tile"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet">' +
+  '<text class="fnum" x="20" y="25">三</text><text class="fwan" x="20" y="44.5">萬</text></svg>' +
+  '<span class="idx s0">3</span></div>';
+setTimeout(function(){
+  var t=document.querySelector('.tile'), f=document.querySelector('.face');
+  var tr=t.getBoundingClientRect(), fr=f.getBoundingClientRect();
+  var cs=getComputedStyle(f);
+  var tx=document.querySelector('.fnum'), tc=getComputedStyle(tx);
+  var bb=tx.getBBox();
+  document.title='face '+Math.round(fr.width)+'x'+Math.round(fr.height)+
+    ' fs='+tc.fontSize+' fill='+tc.fill+' op='+tc.opacity+' vis='+tc.visibility+
+    ' bbox='+Math.round(bb.width)+'x'+Math.round(bb.height)+
+    ' anchor='+tc.textAnchor+' fam='+tc.fontFamily.slice(0,20);
+},300);
+</script>
+</body></html>

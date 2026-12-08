@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>来安麻将 · 玩法说明</title>
+<style>
+  :root{
+    --ink:#1F1D1A; --ink2:#4A453E; --muted:#7D7770; --faint:#A8A29A;
+    --line:#E6E1D6; --line2:#F0ECE3;
+    --bg:#FAF8F3; --card:#FFFFFF; --paper:#FFFDF8;
+    --red:#B3402E; --green:#2E6A4F; --blue:#3A5F86; --gold:#9A6B1F;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:52px 22px 96px;}
+
+  /* ---------- hero ---------- */
+  .kicker{font-size:12px; letter-spacing:.18em; color:var(--faint); margin-bottom:14px; text-transform:uppercase;}
+  h1{font-size:34px; line-height:1.25; font-weight:650; margin:0 0 16px; letter-spacing:-.02em;}
+  h1 .sub{display:block; font-size:16px; font-weight:400; color:var(--muted); margin-top:10px; letter-spacing:0;}
+  .lede{font-size:16px; color:var(--ink2); margin:0 0 32px; max-width:640px;}
+  .facts{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:20px;}
+  .fact{background:var(--card); padding:18px 18px 16px;}
+  .fact b{display:block; font-size:22px; font-weight:650; letter-spacing:-.01em; margin-bottom:3px;}
+  .fact span{font-size:12.5px; color:var(--muted);}
+
+  .cta{display:flex; align-items:center; gap:14px; margin:0 0 44px; flex-wrap:wrap;}
+  .cta a{
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    background:var(--green); color:#fff; font-size:14.5px; font-weight:600;
+    padding:12px 22px; border-radius:10px; letter-spacing:.01em;
+    box-shadow:0 1px 2px rgba(0,0,0,.12), 0 6px 16px -8px rgba(46,106,79,.7);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .cta a:hover{transform:translateY(-1px); box-shadow:0 2px 4px rgba(0,0,0,.14), 0 10px 22px -8px rgba(46,106,79,.8);}
+  .cta span{font-size:13px; color:var(--faint);}
+
+  /* ---------- section ---------- */
+  h2{font-size:20px; font-weight:650; margin:52px 0 6px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:12px;}
+  h2 .n{font-size:12px; color:var(--faint); font-weight:500; letter-spacing:.1em; font-variant-numeric:tabular-nums;}
+  h2 + .h2sub{color:var(--muted); font-size:14px; margin:0 0 20px; padding-left:34px;}
+  h3{font-size:15px; font-weight:650; margin:26px 0 8px; color:var(--ink);}
+  p{margin:0 0 14px; color:var(--ink2);}
+  strong{color:var(--ink); font-weight:650;}
+  .muted{color:var(--muted);}
+  .small{font-size:13px; line-height:1.7;}
+
+  /* ---------- table ---------- */
+  table{width:100%; border-collapse:collapse; margin:12px 0 18px; font-size:14px;}
+  th,td{text-align:left; padding:11px 12px; border-bottom:1px solid var(--line2); vertical-align:middle;}
+  thead th{font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.06em; background:#FCFAF5; border-bottom:1px solid var(--line);}
+  tbody tr:last-child td{border-bottom:none;}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .tbl{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card);}
+
+  /* ---------- mahjong tile ---------- */
+  .t{
+    display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+    width:30px; height:40px; border-radius:5px; background:var(--paper);
+    border:1px solid #DCD5C6; box-shadow:0 2px 0 #D6CEBD, 0 3px 6px rgba(0,0,0,.05);
+    font-size:15px; font-weight:650; line-height:1; color:var(--ink); vertical-align:middle;
+    margin-right:3px; font-family:"Songti SC","SimSun",serif;
+  }
+  .t .s{font-size:8.5px; font-weight:500; color:var(--muted); margin-top:3px; letter-spacing:0;}
+  .t.red{color:var(--red);}
+  .t.dot{color:var(--blue);}
+  .t.bam{color:var(--green);}
+  .t.hon{color:#2B2B2B;}
+  .t.big{width:38px; height:52px; font-size:19px;}
+  .t.big .s{font-size:10px; margin-top:4px;}
+  .trow{display:flex; flex-wrap:wrap; gap:2px; align-items:center;}
+
+  /* ---------- formula ---------- */
+  .formula{
+    background:linear-gradient(180deg,#FFFEFB,#FBF8F0);
+    border:1px solid var(--line); border-radius:16px; padding:26px 26px 22px; margin:16px 0 20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .formula .line{font-size:19px; font-weight:600; line-height:2.1; letter-spacing:-.01em;}
+  .formula .line + .line{margin-top:6px; padding-top:14px; border-top:1px dashed var(--line);}
+  .formula .k{color:var(--green);}
+  .formula .c{color:var(--blue);}
+  .formula .r{color:var(--red);}
+  .formula .g{color:var(--gold);}
+  .formula .dim{color:var(--faint); font-weight:400; font-size:15px;}
+
+  /* ---------- calc ---------- */
+  .calc{border:1px solid var(--line); border-radius:12px; background:var(--card); padding:16px 18px; margin:12px 0;}
+  .calc .ct{font-size:13px; color:var(--muted); margin-bottom:8px;}
+  .calc .ce{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; line-height:1.95; color:var(--ink2);}
+  .calc .ce b{color:var(--ink); font-weight:650;}
+  .calc .ce .res{color:var(--red); font-weight:650;}
+
+  /* ---------- callout ---------- */
+  .note{border-left:3px solid var(--green); background:#F4F9F6; padding:14px 18px; margin:16px 0; border-radius:0 10px 10px 0; font-size:14px; color:#2F4F3D;}
+  .warn{border-left:3px solid var(--gold); background:#FBF5E8; padding:14px 18px; margin:16px 0; border-radius:0 10px 10px 0; font-size:14px; color:#6B4E14;}
+  .note b,.warn b{color:inherit; font-weight:650;}
+
+  /* ---------- steps ---------- */
+  .steps{counter-reset:s; margin:16px 0; padding:0; list-style:none;}
+  .steps li{counter-increment:s; position:relative; padding:0 0 18px 44px; margin:0;}
+  .steps li::before{
+    content:counter(s); position:absolute; left:0; top:1px;
+    width:26px; height:26px; border-radius:50%; background:#EFEAE0; color:var(--ink2);
+    font-size:12.5px; font-weight:650; display:flex; align-items:center; justify-content:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .steps li b{display:block; font-size:14.5px; margin-bottom:2px;}
+  .steps li span{font-size:13.5px; color:var(--muted);}
+
+  /* ---------- figure ---------- */
+  figure{margin:22px 0 8px;}
+  figcaption{font-size:12.5px; color:var(--faint); text-align:center; margin-top:10px;}
+  .fig{border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#2F6B52;}
+
+  /* ---------- footer ---------- */
+  .end{margin-top:56px; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--faint);}
+
+  @media (max-width:600px){
+    .wrap{padding:34px 18px 70px;}
+    h1{font-size:26px;}
+    .facts{grid-template-columns:1fr;}
+    .fact{border-bottom:1px solid var(--line);}
+    .formula .line{font-size:16px;}
+    table{font-size:13px;}
+    th,td{padding:9px 8px;}
+    .t{width:26px; height:35px; font-size:13px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">安徽 · 滁州来安</div>
+  <h1>来安麻将怎么玩
+    <span class="sub">125 数花 · 胡子制 · 四个人一桌，不打吃，只碰杠</span>
+  </h1>
+  <p class="lede">一句话说清：<strong>凑成四副牌加一对将</strong>就能胡，胡了按“胡子”算钱，<strong>10 胡 = 5 元</strong>。牌的好坏全看手里有几副碰、几副坎、几个杠——顺子不值钱。</p>
+
+  <div class="facts">
+    <div class="fact"><b>136 张</b><span>万筒条各 36 张 + 字牌 28 张</span></div>
+    <div class="fact"><b>4 + 1</b><span>四副牌 + 一对将，才叫胡</span></div>
+    <div class="fact"><b>10 胡</b><span>等于 5 元，所有钱都从这儿换算</span></div>
+  </div>
+
+  <div class="cta">
+    <a href="game/">开始玩 →</a>
+    <span>不用注册，打开就能打；三家 AI 陪你练手</span>
+  </div>
+
+  <h2><span class="n">01</span>先看牌桌</h2>
+  <p class="h2sub">你在下面，另外三家在上、左、右。谁打出来的牌，就摊在谁那一边的中间区域。</p>
+
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 680 420" width="100%" style="display:block">
+        <!-- 桌面 -->
+        <rect width="680" height="420" fill="#2F6B52"/>
+        <rect x="0" y="0" width="680" height="420" fill="none"/>
+        <rect x="14" y="14" width="652" height="392" rx="18" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+
+        <!-- 上家牌墙 -->
+        <g fill="#4C8C6C" stroke="rgba(0,0,0,.12)">
+          <rect x="228" y="18" width="17" height="24" rx="2.5"/><rect x="247" y="18" width="17" height="24" rx="2.5"/>
+          <rect x="266" y="18" width="17" height="24" rx="2.5"/><rect x="285" y="18" width="17" height="24" rx="2.5"/>
+          <rect x="304" y="18" width="17" height="24" rx="2.5"/><rect x="323" y="18" width="17" height="24" rx="2.5"/>
+          <rect x="342" y="18" width="17" height="24" rx="2.5"/><rect x="361" y="18" width="17" height="24" rx="2.5"/>
+          <rect x="380" y="18" width="17" height="24" rx="2.5"/><rect x="399" y="18" width="17" height="24" rx="2.5"/>
+          <rect x="418" y="18" width="17" height="24" rx="2.5"/><rect x="437" y="18" width="17" height="24" rx="2.5"/>
+        </g>
+        <!-- 左右牌墙 -->
+        <g fill="#4C8C6C" stroke="rgba(0,0,0,.12)">
+          <rect x="26" y="96" width="26" height="17" rx="2.5"/><rect x="26" y="115" width="26" height="17" rx="2.5"/>
+          <rect x="26" y="134" width="26" height="17" rx="2.5"/><rect x="26" y="153" width="26" height="17" rx="2.5"/>
+          <rect x="26" y="172" width="26" height="17" rx="2.5"/><rect x="26" y="191" width="26" height="17" rx="2.5"/>
+          <rect x="628" y="96" width="26" height="17" rx="2.5"/><rect x="628" y="115" width="26" height="17" rx="2.5"/>
+          <rect x="628" y="134" width="26" height="17" rx="2.5"/><rect x="628" y="153" width="26" height="17" rx="2.5"/>
+          <rect x="628" y="172" width="26" height="17" rx="2.5"/><rect x="628" y="191" width="26" height="17" rx="2.5"/>
+        </g>
+
+        <!-- 中央牌河四区 -->
+        <rect x="200" y="104" width="280" height="62" rx="8" fill="rgba(0,0,0,.10)"/>
+        <rect x="200" y="176" width="122" height="96" rx="8" fill="rgba(0,0,0,.10)"/>
+        <rect x="358" y="176" width="122" height="96" rx="8" fill="rgba(0,0,0,.10)"/>
+        <rect x="200" y="282" width="280" height="60" rx="8" fill="rgba(0,0,0,.10)"/>
+        <!-- 牌河里已打出的牌 -->
+        <g fill="#FFFDF6" stroke="#D9D2C2">
+          <rect x="214" y="116" width="22" height="30" rx="3"/><rect x="240" y="116" width="22" height="30" rx="3"/>
+          <rect x="266" y="116" width="22" height="30" rx="3"/><rect x="292" y="116" width="22" height="30" rx="3"/>
+          <rect x="318" y="116" width="22" height="30" rx="3"/>
+          <rect x="214" y="294" width="22" height="30" rx="3"/><rect x="240" y="294" width="22" height="30" rx="3"/>
+          <rect x="266" y="294" width="22" height="30" rx="3"/>
+          <rect x="440" y="116" width="22" height="30" rx="3"/>
+          <rect x="212" y="192" width="22" height="30" rx="3"/><rect x="238" y="192" width="22" height="30" rx="3"/>
+          <rect x="212" y="226" width="22" height="30" rx="3"/>
+          <rect x="370" y="192" width="22" height="30" rx="3"/><rect x="396" y="192" width="22" height="30" rx="3"/>
+          <rect x="396" y="226" width="22" height="30" rx="3"/><rect x="422" y="226" width="22" height="30" rx="3"/>
+        </g>
+        <!-- 中心 -->
+        <circle cx="340" cy="224" r="34" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.22)"/>
+        <text x="340" y="221" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.72)" font-family="sans-serif">剩余</text>
+        <text x="340" y="239" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif" font-weight="600">牌数</text>
+
+        <!-- 四家标注 -->
+        <g font-family="sans-serif" font-size="12.5" fill="#EAF3EE">
+          <circle cx="340" cy="62" r="14" fill="#5E8FC7"/><text x="340" y="67" text-anchor="middle" font-size="11" fill="#fff">对</text>
+          <text x="340" y="90" text-anchor="middle" fill="#CFE4D9">对家 · 西</text>
+
+          <circle cx="86" cy="238" r="15" fill="#E8A33C"/><text x="86" y="243" text-anchor="middle" font-size="11" fill="#fff">上</text>
+          <text x="86" y="266" text-anchor="middle" fill="#CFE4D9">上家 · 北</text>
+
+          <circle cx="594" cy="238" r="15" fill="#8E7CC3"/><text x="594" y="243" text-anchor="middle" font-size="11" fill="#fff">下</text>
+          <text x="594" y="266" text-anchor="middle" fill="#CFE4D9">下家 · 南</text>
+
+          <circle cx="86" cy="330" r="15" fill="#E4694E"/><text x="86" y="335" text-anchor="middle" font-size="11" fill="#fff">我</text>
+          <text x="86" y="358" text-anchor="middle" fill="#CFE4D9">你 · 东</text>
+        </g>
+
+        <!-- 底部手牌 -->
+        <g fill="#FFFDF6" stroke="#D9D2C2">
+          <rect x="212" y="366" width="28" height="40" rx="4"/><rect x="244" y="366" width="28" height="40" rx="4"/>
+          <rect x="276" y="366" width="28" height="40" rx="4"/><rect x="308" y="366" width="28" height="40" rx="4"/>
+          <rect x="340" y="366" width="28" height="40" rx="4"/><rect x="372" y="366" width="28" height="40" rx="4"/>
+          <rect x="404" y="366" width="28" height="40" rx="4"/><rect x="436" y="366" width="28" height="40" rx="4"/>
+          <rect x="468" y="366" width="28" height="40" rx="4"/>
+        </g>
+        <g font-family="'Songti SC',serif" font-size="15" font-weight="600" text-anchor="middle">
+          <text x="226" y="392" fill="#B3402E">三</text><text x="258" y="392" fill="#B3402E">四</text>
+          <text x="290" y="392" fill="#B3402E">五</text><text x="322" y="392" fill="#3A5F86">七</text>
+          <text x="354" y="392" fill="#3A5F86">七</text><text x="386" y="392" fill="#2E6A4F">二</text>
+          <text x="418" y="392" fill="#2E6A4F">三</text><text x="450" y="392" fill="#2E6A4F">四</text>
+          <text x="482" y="392" fill="#2B2B2B">中</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>牌桌示意：中间四个暗块是四家的牌河，谁打牌摊谁那边</figcaption>
+  </figure>
+
+  <h2><span class="n">02</span>一局怎么走</h2>
+  <p class="h2sub">顺序是逆时针：你 → 下家 → 对家 → 上家 → 回到你。</p>
+
+  <ol class="steps">
+    <li><b>发牌</b><span>庄家 14 张，另外三家各 13 张。庄家坐东，下家南、对家西、上家北。</span></li>
+    <li><b>庄家先打一张</b><span>摸一张、打一张，这个动作一直循环到你胡牌或者牌摸完。</span></li>
+    <li><b>别人打的牌，你能要</b><span>只有两种要法：<strong>碰</strong>（手里两张一样的）和<strong>杠</strong>（手里三张一样的）。<strong>不能吃</strong>——顺子只能靠自己摸。</span></li>
+    <li><b>自己摸到第四张，可以杠</b><span>四张全在自己手里叫<strong>暗杠</strong>，最值钱；碰过之后又摸到第四张叫<strong>明杠</strong>。</span></li>
+    <li><b>凑齐了就胡</b><span>四副牌加一对将。自己摸到叫自摸，别人打出来的叫点炮。</span></li>
+  </ol>
+
+  <div class="note">
+    <b>没有的东西，先说清楚：</b>不能吃牌、不认七对、不认十三幺、不要求缺一门、没有财神、没有门清和不求人。<br>
+    也就是说，<b>你手里是什么牌都得自己摸成顺子</b>，唯一能借别人力气的只有碰和杠。
+  </div>
+
+  <h2><span class="n">03</span>什么牌算胡</h2>
+  <p class="h2sub">标准形状：四副牌 + 一对将。这副牌可以是顺子、刻子、碰、杠，随便混。</p>
+
+  <div class="trow" style="margin:16px 0 12px">
+    <span class="t red">三<span class="s">萬</span></span><span class="t red">四<span class="s">萬</span></span><span class="t red">五<span class="s">萬</span></span>
+    <span class="muted" style="margin:0 8px">+</span>
+    <span class="t dot">七<span class="s">筒</span></span><span class="t dot">七<span class="s">筒</span></span><span class="t dot">七<span class="s">筒</span></span>
+    <span class="muted" style="margin:0 8px">+</span>
+    <span class="t bam">二<span class="s">條</span></span><span class="t bam">三<span class="s">條</span></span><span class="t bam">四<span class="s">條</span></span>
+    <span class="muted" style="margin:0 8px">+</span>
+    <span class="t hon">中</span><span class="t hon">中</span><span class="t hon">中</span>
+    <span class="muted" style="margin:0 8px">+</span>
+    <span class="t red">九<span class="s">萬</span></span><span class="t red">九<span class="s">萬</span></span>
+  </div>
+  <p class="small muted" style="margin-bottom:4px">上面这手就是胡牌：三副顺子、一副刻子、一对将。<strong>顺子和将不算胡子，只有刻子、碰、杠算钱。</strong></p>
+
+  <h2><span class="n">04</span>算胡子：一条公式</h2>
+  <p class="h2sub">所有钱都从这一条公式出来，记住它就够了。</p>
+
+  <div class="formula">
+    <div class="line">
+      胡子 ＝ <span class="dim">向上取整到 10 的倍数</span>（ <span class="k">成牌胡数</span> <span class="c">× 点炮系数</span> ＋ <span class="g">底胡 10</span> ） <span class="r">× 牌型倍数</span>
+    </div>
+    <div class="line">
+      钱　 ＝ 胡子 ÷ 10 <span class="dim">×</span> 5 元
+    </div>
+  </div>
+
+  <p class="small">四个零件，一个一个来：<strong>成牌胡数</strong>是你手里那几副刻子碰杠值多少；<strong>点炮系数</strong>看谁点谁；<strong>底胡 10</strong>是每把都送的保底；<strong>牌型倍数</strong>是碰碰胡、清一色这类大牌。</p>
+
+  <h3>① 成牌胡数：一副牌值多少</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th style="width:26%">牌型</th><th class="num" style="width:22%">一 / 九 / 字</th><th class="num" style="width:18%">二 ~ 八</th><th>怎么来的</th></tr></thead>
+      <tbody>
+        <tr><td><strong>碰</strong></td><td class="num">4 胡</td><td class="num">2 胡</td><td class="small muted">别人打出来你碰的那三张</td></tr>
+        <tr><td><strong>坎</strong></td><td class="num">8 胡</td><td class="num">4 胡</td><td class="small muted">三张全在自己手里，没碰过</td></tr>
+        <tr><td><strong>明杠</strong></td><td class="num">16 胡</td><td class="num">8 胡</td><td class="small muted">碰过之后加杠，或直接杠别人的牌</td></tr>
+        <tr><td><strong>暗杠</strong></td><td class="num">32 胡</td><td class="num">16 胡</td><td class="small muted">四张全在自己手里杠下去</td></tr>
+        <tr><td class="muted">顺子 · 将</td><td class="num muted">0</td><td class="num muted">0</td><td class="small muted">不计胡，白板</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:10px"><strong>“一 / 九 / 字”</strong>指一万、九万、一筒、九筒、一条、九条，加上东南西北中发白。<strong>中间张（二到八）正好是它的一半</strong>——碰 4 变 2、坎 8 变 4、杠 16 变 8、暗杠 32 变 16。</p>
+
+  <h3>② 风位：只翻那一副牌</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th style="width:38%">情形</th><th class="num" style="width:16%">倍数</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>碰上 / 坎上自家门风</td><td class="num">×2</td><td class="small muted">只翻门风那一副，别的不动</td></tr>
+        <tr><td>碰上 / 坎上圈风</td><td class="num">×2</td><td class="small muted">只翻圈风那一副</td></tr>
+        <tr><td>杠上圈风（明暗都算）</td><td class="num">×4</td><td class="small muted">杠算两番，翻两次</td></tr>
+        <tr><td>门风正好就是圈风</td><td class="num">×4 / ×8</td><td class="small muted">碰 ×2×2；杠 ×2×4，叠加</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small"><strong>门风怎么定：</strong>庄家是东，庄的下家南、对家西、上家北。庄一换，门风跟着轮。<br>
+  <strong>圈风怎么定：</strong>第一圈打东，打完一圈换南，依次西、北。</p>
+
+  <h3>③ 点炮系数：谁点谁</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th style="width:44%">谁放炮 → 谁胡</th><th class="num" style="width:16%">系数</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>庄家 点 闲家</td><td class="num">×6</td><td class="small muted">庄放炮，胡的是闲</td></tr>
+        <tr><td>闲家 点 庄家</td><td class="num">×8</td><td class="small muted">胡庄最贵</td></tr>
+        <tr><td>闲家 点 闲家</td><td class="num">×5</td><td class="small muted">最便宜</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <b>自摸：三家都付，而且各按各的身份算。</b><br>
+    胡家是闲 → 庄付 ×6，另外两个闲各付 ×5。<br>
+    胡家是庄 → 三家都是闲，各付 ×8。
+  </div>
+
+  <h3>④ 牌型倍数：最后再乘</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th style="width:30%">牌型</th><th class="num" style="width:16%">倍数</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>碰碰胡</td><td class="num">×2</td><td class="small muted">四副全是刻子，一个顺子都没有</td></tr>
+        <tr><td>清一色</td><td class="num">×4</td><td class="small muted">整手只有一门，没有字牌</td></tr>
+        <tr><td>字一色</td><td class="num">×8</td><td class="small muted">全是字牌，必然同时是碰碰胡</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">乘在取整之后。取整结果一定是 10 的倍数，乘完还是，不用再取整一次。</p>
+
+  <h2><span class="n">05</span>六个例子，照着算一遍</h2>
+
+  <div class="calc">
+    <div class="ct">例一 · 一手全是顺子，闲家点闲家</div>
+    <div class="ce">
+      成牌 0 胡<br>
+      0 × 5 ＋ 10 ＝ 10 → 取整 <b>10 胡</b> → <span class="res">5 元</span>
+    </div>
+  </div>
+
+  <div class="calc">
+    <div class="ct">例二 · 碰了一个五万（中张碰），闲家点闲家</div>
+    <div class="ce">
+      成牌 2 胡（中张碰）<br>
+      2 × 5 ＋ 10 ＝ 20 → <b>20 胡</b> → <span class="res">10 元</span>
+    </div>
+  </div>
+
+  <div class="calc">
+    <div class="ct">例三 · 手里一一一万（幺九坎），闲家点闲家</div>
+    <div class="ce">
+      成牌 8 胡（幺九坎）<br>
+      8 × 5 ＋ 10 ＝ 50 → <b>50 胡</b> → <span class="res">25 元</span>
+    </div>
+  </div>
+
+  <div class="calc">
+    <div class="ct">例四 · 碰了南风，自己门风正好是南，闲家点闲家</div>
+    <div class="ce">
+      4（字牌碰）× 2（门风）＝ 8 成牌胡数<br>
+      8 × 5 ＋ 10 ＝ 50 → <b>50 胡</b> → <span class="res">25 元</span>
+    </div>
+  </div>
+
+  <div class="calc">
+    <div class="ct">例五 · 明杠东风，本局是东圈（杠算两番）</div>
+    <div class="ce">
+      16（字牌明杠）× 4（圈风杠两番）＝ 64<br>
+      64 × 5 ＋ 10 ＝ 330 → <b>330 胡</b> → <span class="res">165 元</span>
+    </div>
+  </div>
+
+  <div class="calc">
+    <div class="ct">例六 · 闲家自摸，手里有个五万碰（中张碰）</div>
+    <div class="ce">
+      成牌 2 胡，三家分开付：<br>
+      庄家付：2 × 6 ＋ 10 ＝ 22 → 30 胡 ＝ 15 元<br>
+      两闲各付：2 × 5 ＋ 10 ＝ 20 → 20 胡 ＝ 10 元<br>
+      胡家一共收 <span class="res">35 元</span>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>一炮多响：</b>一个人放炮、两家同时胡，就分别算两次。每个胡家算自己的成牌胡数，放炮的那个人分别付给每家，不存在“只付一份”。
+  </div>
+
+  <h2><span class="n">06</span>连庄、换风、黄庄</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th style="width:32%">情况</th><th>怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td><strong>庄家胡牌</strong></td><td class="small">连庄，庄家接着坐，门风不变</td></tr>
+        <tr><td><strong>闲家胡牌</strong></td><td class="small">庄家下庄，按顺序轮给下一家；闲家不能连庄</td></tr>
+        <tr><td><strong>黄庄（牌摸完没人胡）</strong></td><td class="small">这一把重来，<strong>庄家不换</strong>，也不换风</td></tr>
+        <tr><td><strong>打完一圈</strong></td><td class="small">四家都当过庄之后换风，东圈 → 南圈 → 西圈 → 北圈</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="n">07</span>上手三步</h2>
+  <ol class="steps">
+    <li><b>打开 <code>game/index.html</code></b><span>直接双击就能玩，不用装任何东西，也不用联网。</span></li>
+    <li><b>轮到你时，点一张牌打出去</b><span>牌会放大提示，同时报出你打的是哪张。左边“理”可以重新排牌。</span></li>
+    <li><b>能碰能杠能胡时，屏幕中间会弹出按钮</b><span>点“碰”“杠”“胡”就执行，点“过”就放弃。胡牌后结算卡会把每一副牌值多少胡、乘了什么倍、谁付多少全部列出来。</span></li>
+  </ol>
+
+  <div class="note">
+    <b>结算卡是给你对账用的。</b>对方胡牌的时候也会展开，能看到他那手牌是怎么拆成四副一将的、每副多少胡、风位翻了几倍、最后谁付多少钱。你觉得哪一项不对，直接截图告诉我。
+  </div>
+
+  <div class="end">
+    来安麻将 · 125 数花 · 胡子制 v6<br>
+    规则口径以 2026-12-07 你确认的版本为准，之前的 v1–v5 全部作废。
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>来安麻将 · 125 数花</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="app">
+  <div class="felt">
+
+    <!-- 顶部：倍率 + 信号 + 声音 -->
+    <div class="hud">
+      <div class="hud-mult">倍率 <b>10</b></div>
+      <div class="hud-right">
+        <div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <button class="icon-btn" id="btnSound" title="音效 + 语音（点按切换）">🔊</button>
+      </div>
+    </div>
+
+    <!-- 三面牌墙（正面留给你自己的手牌） -->
+    <div class="wall wall-top" id="wallTop"><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i></div>
+    <div class="wall wall-left" id="wallLeft"><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i></div>
+    <div class="wall wall-right" id="wallRight"><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i><i class="wt"></i></div>
+
+    <!-- 中央牌河 + 信息盘 -->
+    <div class="board">
+      <div class="river rv-top" id="river2"></div>
+      <div class="river rv-left" id="river3"></div>
+
+      <div class="hub dim" id="hub">
+        <span class="hc hc-tl on" data-w="27">东</span>
+        <span class="hc hc-tr" data-w="28">南</span>
+        <span class="hc hc-br" data-w="30">北</span>
+        <span class="hc hc-bl" data-w="29">西</span>
+        <div class="hub-round" id="hubRound">东 1</div>
+        <div class="hub-wall"><b id="hubWall">83</b></div>
+        <div class="hub-bar"><i id="hubBar" style="width: 61.0294%;"></i></div>
+      </div>
+
+      <div class="river rv-right" id="river1"></div>
+      <div class="river rv-bottom" id="river0"></div>
+    </div>
+
+    <!-- 三家 -->
+    <div class="player p-left" id="seat3">
+      <div class="pav" id="av3">
+        <svg viewBox="0 0 48 48" class="av-svg" aria-hidden="true">
+          <defs><clipPath id="avc3"><circle cx="24" cy="24" r="24"></circle></clipPath></defs>
+          <g clip-path="url(#avc3)">
+            <rect width="48" height="48" fill="#E8A33C"></rect>
+            <path d="M6 48 Q24 30 42 48 Z" fill="#2C6E63"></path>
+            <circle cx="24" cy="22" r="9.6" fill="#F7D6B6"></circle>
+            <path d="M14 20 Q15 9 24 9 Q33 9 34 20 Q30 14 24 14 Q18 14 14 20" fill="#33241C"></path>
+            <circle cx="20.6" cy="22" r="1.15" fill="#33241C"></circle>
+            <circle cx="27.4" cy="22" r="1.15" fill="#33241C"></circle>
+          </g>
+        </svg>
+        <span class="wind-tag" id="wind3">北</span>
+      </div>
+      <div class="pname" id="label3">上家</div>
+      <div class="pcoin"><i class="coin"></i><b id="score3">0</b></div>
+      <div class="melds pmelds" id="melds3"></div>
+    </div>
+
+    <div class="player p-top" id="seat2">
+      <div class="pav" id="av2">
+        <svg viewBox="0 0 48 48" class="av-svg" aria-hidden="true">
+          <defs><clipPath id="avc2"><circle cx="24" cy="24" r="24"></circle></clipPath></defs>
+          <g clip-path="url(#avc2)">
+            <rect width="48" height="48" fill="#5E8FC7"></rect>
+            <path d="M6 48 Q24 30 42 48 Z" fill="#2A3550"></path>
+            <circle cx="24" cy="22" r="9.6" fill="#F7D6B6"></circle>
+            <path d="M14 21 Q13 8 24 8 Q35 8 34 21 Q31 13 24 13 Q17 13 14 21" fill="#1F1B18"></path>
+            <circle cx="20.6" cy="22" r="1.15" fill="#1F1B18"></circle>
+            <circle cx="27.4" cy="22" r="1.15" fill="#1F1B18"></circle>
+            <path d="M20.5 27.5 Q24 30 27.5 27.5" stroke="#C98C74" stroke-width="1.2" fill="none"></path>
+          </g>
+        </svg>
+        <span class="wind-tag" id="wind2">西</span>
+      </div>
+      <div class="pname" id="label2">对家</div>
+      <div class="pcoin"><i class="coin"></i><b id="score2">0</b></div>
+      <div class="melds pmelds" id="melds2"></div>
+    </div>
+
+    <div class="player p-right" id="seat1">
+      <div class="pav" id="av1">
+        <svg viewBox="0 0 48 48" class="av-svg" aria-hidden="true">
+          <defs><clipPath id="avc1"><circle cx="24" cy="24" r="24"></circle></clipPath></defs>
+          <g clip-path="url(#avc1)">
+            <rect width="48" height="48" fill="#8E7CC3"></rect>
+            <path d="M6 48 Q24 30 42 48 Z" fill="#4A3F6B"></path>
+            <circle cx="24" cy="22" r="9.6" fill="#F7D6B6"></circle>
+            <path d="M13 22 Q12 7 24 7 Q36 7 35 22 Q31 12 24 12 Q17 12 13 22" fill="#5B3A22"></path>
+            <circle cx="20.6" cy="22" r="1.15" fill="#3A2A20"></circle>
+            <circle cx="27.4" cy="22" r="1.15" fill="#3A2A20"></circle>
+          </g>
+        </svg>
+        <span class="wind-tag" id="wind1">南</span>
+      </div>
+      <div class="pname" id="label1">下家</div>
+      <div class="pcoin"><i class="coin"></i><b id="score1">0</b></div>
+      <div class="melds pmelds" id="melds1"></div>
+    </div>
+
+    <!-- 我 -->
+    <div class="player p-me" id="seat0">
+      <div class="pav active dealer" id="av0">
+        <svg viewBox="0 0 48 48" class="av-svg" aria-hidden="true">
+          <defs><clipPath id="avc0"><circle cx="24" cy="24" r="24"></circle></clipPath></defs>
+          <g clip-path="url(#avc0)">
+            <rect width="48" height="48" fill="#E4694E"></rect>
+            <path d="M6 48 Q24 30 42 48 Z" fill="#7A2E22"></path>
+            <circle cx="24" cy="22" r="9.6" fill="#F7D6B6"></circle>
+            <path d="M14 20 Q15 9 24 9 Q33 9 34 20 Q30 14 24 14 Q18 14 14 20" fill="#2A1B14"></path>
+            <circle cx="20.6" cy="22" r="1.15" fill="#2A1B14"></circle>
+            <circle cx="27.4" cy="22" r="1.15" fill="#2A1B14"></circle>
+          </g>
+        </svg>
+        <span class="wind-tag" id="wind0">东</span>
+      </div>
+      <div class="pname active" id="label0">我</div>
+      <div class="pcoin"><i class="coin"></i><b id="score0">0</b></div>
+    </div>
+
+    <!-- 左侧竖排工具 -->
+    <div class="tools">
+      <button class="tool" id="btnSort" title="整理手牌">理</button>
+      <button class="tool" id="btnRules" title="规则说明">规</button>
+      <button class="tool" id="btnNew" title="重新开局">新</button>
+    </div>
+
+    <!-- 手牌 -->
+    <div class="myarea">
+      <div class="melds mymelds" id="melds0"></div>
+      <div class="hand" id="hand0"><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fnum" x="20" y="25">一</text><text class="fwan" x="20" y="44.5">萬</text></svg><span class="idx s0">1</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fnum" x="20" y="25">二</text><text class="fwan" x="20" y="44.5">萬</text></svg><span class="idx s0">2</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fnum" x="20" y="25">三</text><text class="fwan" x="20" y="44.5">萬</text></svg><span class="idx s0">3</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fnum" x="20" y="25">四</text><text class="fwan" x="20" y="44.5">萬</text></svg><span class="idx s0">4</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fnum" x="20" y="25">六</text><text class="fwan" x="20" y="44.5">萬</text></svg><span class="idx s0">6</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fnum" x="20" y="25">八</text><text class="fwan" x="20" y="44.5">萬</text></svg><span class="idx s0">8</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><circle cx="11.5" cy="14" r="6" fill="none" stroke="#3C6086" stroke-width="1.5"></circle><circle cx="11.5" cy="14" r="2.76" fill="#A8432F"></circle><circle cx="20" cy="28" r="6" fill="none" stroke="#3C6086" stroke-width="1.5"></circle><circle cx="20" cy="28" r="2.76" fill="#A8432F"></circle><circle cx="28.5" cy="42" r="6" fill="none" stroke="#3C6086" stroke-width="1.5"></circle><circle cx="28.5" cy="42" r="2.76" fill="#A8432F"></circle></svg><span class="idx s1">3</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><circle cx="14" cy="16" r="6" fill="none" stroke="#3C6086" stroke-width="1.5"></circle><circle cx="14" cy="16" r="2.76" fill="#A8432F"></circle><circle cx="26" cy="16" r="6" fill="none" stroke="#3C6086" stroke-width="1.5"></circle><circle cx="26" cy="16" r="2.76" fill="#A8432F"></circle><circle cx="14" cy="40" r="6" fill="none" stroke="#3C6086" stroke-width="1.5"></circle><circle cx="14" cy="40" r="2.76" fill="#A8432F"></circle><circle cx="26" cy="40" r="6" fill="none" stroke="#3C6086" stroke-width="1.5"></circle><circle cx="26" cy="40" r="2.76" fill="#A8432F"></circle></svg><span class="idx s1">4</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><rect x="9.00" y="7.50" width="4" height="13" rx="1.8" fill="#2E6A4F"></rect><rect x="9.00" y="13.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="27.00" y="7.50" width="4" height="13" rx="1.8" fill="#2E6A4F"></rect><rect x="27.00" y="13.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="18.00" y="21.50" width="4" height="13" rx="1.8" fill="#2E6A4F"></rect><rect x="18.00" y="27.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="9.00" y="35.50" width="4" height="13" rx="1.8" fill="#2E6A4F"></rect><rect x="9.00" y="41.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="27.00" y="35.50" width="4" height="13" rx="1.8" fill="#2E6A4F"></rect><rect x="27.00" y="41.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect></svg><span class="idx s2">5</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><rect x="12.00" y="6.50" width="4" height="11" rx="1.8" fill="#2E6A4F"></rect><rect x="12.00" y="11.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="24.00" y="6.50" width="4" height="11" rx="1.8" fill="#2E6A4F"></rect><rect x="24.00" y="11.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="12.00" y="22.50" width="4" height="11" rx="1.8" fill="#2E6A4F"></rect><rect x="12.00" y="27.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="24.00" y="22.50" width="4" height="11" rx="1.8" fill="#2E6A4F"></rect><rect x="24.00" y="27.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="12.00" y="38.50" width="4" height="11" rx="1.8" fill="#2E6A4F"></rect><rect x="12.00" y="43.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="24.00" y="38.50" width="4" height="11" rx="1.8" fill="#2E6A4F"></rect><rect x="24.00" y="43.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect></svg><span class="idx s2">6</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><rect x="8.00" y="6.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="8.00" y="11.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="18.00" y="6.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="18.00" y="11.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="28.00" y="6.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="28.00" y="11.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="8.00" y="22.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="8.00" y="27.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="18.00" y="22.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="18.00" y="27.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="28.00" y="22.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="28.00" y="27.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="8.00" y="38.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="8.00" y="43.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="18.00" y="38.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="18.00" y="43.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect><rect x="28.00" y="38.00" width="4" height="12" rx="1.8" fill="#2E6A4F"></rect><rect x="28.00" y="43.40" width="4" height="1.2" fill="#FFFFFF" opacity="0.6"></rect></svg><span class="idx s2">9</span></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fhonor" x="20" y="38.5" fill="#1C1B19">东</text></svg></div><div class="tile clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fhonor" x="20" y="38.5" fill="#1C1B19">南</text></svg></div><div class="gap"></div><div class="tile drawn clickable"><svg class="face" viewBox="0 0 40 56" preserveAspectRatio="xMidYMid meet"><text class="fhonor" x="20" y="38.5" fill="#1C1B19">南</text></svg></div></div>
+    </div>
+
+    <div class="foot"><b>来安麻将</b><span>125 数花 · 底胡 10</span></div>
+  </div>
+
+  <div class="callout" id="callout"></div>
+  <div class="actions" id="actions"><span class="hint-text">轮到你出牌，点一张打出去</span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"><div class="result-card" id="resultCard"></div></div>
+
+<script src="rules.js"></script>
+<script src="ai.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+
+
+</body></html>
